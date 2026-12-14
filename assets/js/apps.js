@@ -102,9 +102,9 @@
             ".finder-viewer__pre{margin:0;padding:1em 1.2em;font-family:'SF Mono',ui-monospace,Menlo,Monaco,Consolas,monospace;font-size:12px;line-height:1.55;white-space:pre;color:inherit;background:transparent;tab-size:2}",
             ".finder-viewer__img{display:block;max-width:100%;margin:1em auto}",
             /* Calculator */
-            ".calc-app{flex:1;min-height:0;display:flex;flex-direction:column;background:#1d1d1f;color:#fff}",
-            ".calc-display{flex:0 0 auto;padding:1em 0.8em 0.4em;text-align:right;font-family:'SF Pro Display','SF Pro Text',-apple-system,sans-serif;font-size:42px;font-weight:200;letter-spacing:-0.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-            ".calc-grid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px}",
+            ".calc-app{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;background:#1d1d1f;color:#fff}",
+            ".calc-display{flex:0 1 auto;min-height:0;padding:0.3em 0.45em 0.1em;line-height:1.1;text-align:right;font-family:'SF Pro Display','SF Pro Text',-apple-system,sans-serif;font-size:42px;font-weight:200;letter-spacing:-0.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+            ".calc-grid{flex:0 0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px}",
             ".calc-btn{border:0;border-radius:50%;font:inherit;font-size:18px;font-weight:500;cursor:pointer;color:#fff;background:#5a5a5a;display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;transition:filter 100ms ease}",
             ".calc-btn:hover{filter:brightness(1.15)}",
             ".calc-btn:active{filter:brightness(1.3)}",
@@ -885,7 +885,7 @@
         });
 
         var app = el("div", { class: "calc-app" }, [display, grid]);
-        createWindow({ title: "Calculator", width: 240, height: 360, body: app });
+        createWindow({ title: "Calculator", width: 240, height: 420, body: app });
     }
 
     /* =================================================================

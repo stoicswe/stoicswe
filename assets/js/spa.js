@@ -33,6 +33,23 @@
         return doc.getElementById("main") || doc.querySelector("main");
     }
 
+    function runScripts(root) {
+        var scripts = root.querySelectorAll("script");
+        for (var i = 0; i < scripts.length; i++) {
+            var old = scripts[i];
+            var type = (old.getAttribute("type") || "").toLowerCase();
+            // Leave data blocks (JSON-LD, templates) alone.
+            if (type && type !== "text/javascript" && type !== "module" &&
+                type !== "application/javascript") continue;
+            var s = document.createElement("script");
+            for (var j = 0; j < old.attributes.length; j++) {
+                s.setAttribute(old.attributes[j].name, old.attributes[j].value);
+            }
+            s.text = old.text;
+            old.parentNode.replaceChild(s, old);
+        }
+    }
+
     function navigate(url, isPop) {
         // Show a thin top progress hint via document.title — keeps UI minimal
         // since we don't have a global progress bar component.
@@ -54,6 +71,11 @@
                 // clock all live outside #main, so they stay mounted — and
                 // the YouTube iframe keeps playing.
                 oldMain.parentNode.replaceChild(newMain, oldMain);
+
+                // Scripts parsed by DOMParser are inert, so page-level
+                // scripts (Projects fetch, Bluesky embed, …) would never run
+                // until a hard refresh. Re-create each one so it executes.
+                runScripts(newMain);
 
                 var newTitle = doc.querySelector("title");
                 if (newTitle) document.title = newTitle.textContent;
