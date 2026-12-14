@@ -668,6 +668,15 @@ a:hover {
     padding-top: 1.5em;
 }
 
+/* Minimal Mistakes reserves a right-hand gutter (200–300px) for the TOC
+   sidebar on every page. Collapse it to ~10px when there's no TOC so the
+   content card can use the space. */
+.page:not(:has(.sidebar__right)) {
+    @include breakpoint($large) {
+        padding-inline-end: 10px;
+    }
+}
+
 .page__content,
 .archive__item {
     position: relative;
